@@ -1,0 +1,338 @@
+:root {
+  --crimson: #a80d2b;
+  --crimson-deep: #7f081f;
+  --crimson-rich: #930b25;
+  --crimson-dark: #5c0617;
+  --yellow: #f7c61e;
+  --yellow-bright: #ffd331;
+  --orange: #ee4b1b;
+  --cream: #f4ecdc;
+  --cream-soft: #faf5ea;
+  --linen: #e7d6bd;
+  --walnut: #4d2a18;
+  --walnut-dark: #33190c;
+  --ink: #1e1210;
+  --muted: #6c5a52;
+  --white: #ffffff;
+  --veg: #19873d;
+  --nonveg: #b42318;
+
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-expanded: 'Archivo', 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  --shadow-lg: 0 24px 60px rgba(24, 6, 8, 0.24);
+  --shadow-card: 0 14px 36px rgba(32, 8, 10, 0.14);
+  --radius-xl: 32px;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  overflow-x: clip;
+  background: var(--white);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Woven cream linen tablecloth pattern (used in Hero & Set Your Own Table) */
+.linen-surface {
+  background-color: #e9d8bf;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(128, 92, 54, 0.08) 0px,
+      rgba(128, 92, 54, 0.08) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(128, 92, 54, 0.08) 0px,
+      rgba(128, 92, 54, 0.08) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at 38% 36%, rgba(255, 248, 232, 0.65) 0%, rgba(190, 152, 108, 0.18) 70%, rgba(135, 92, 54, 0.24) 100%);
+}
+
+/* Veg / Non-veg Indian dietary mark */
+.diet-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1.5px solid var(--veg);
+  flex-shrink: 0;
+}
+
+.diet-mark::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--veg);
+}
+
+.diet-mark.nonveg {
+  border-color: var(--nonveg);
+}
+
+.diet-mark.nonveg::after {
+  background: var(--nonveg);
+}
+
+.diet-mark.light {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.diet-mark.light::after {
+  background: #ff6242;
+}
+
+.diet-mark.light.is-veg::after {
+  background: #48e578;
+}
+
+/* Reusable buttons */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--crimson-deep);
+  font-family: var(--font-expanded);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.btn-gold:hover {
+  background: var(--yellow-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-expanded);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+.btn-white:hover {
+  background: var(--yellow);
+  transform: translateY(-2px);
+}
+
+.btn-crimson {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: var(--white);
+  font-family: var(--font-expanded);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.btn-crimson:hover {
+  background: var(--crimson-deep);
+  transform: translateY(-2px);
+}
+
+/* Section eyebrow */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-eyebrow::before,
+.section-eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* Keyframe animations */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dropPlate {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.38) translateY(-26px);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.95) translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes ingredientFly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(-18deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.06) rotate(var(--rot));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot));
+  }
+}
+
+@keyframes steamDrift {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  45% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(1.18);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
