@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight, Star } from 'lucide-react';
-import { COMBOS, formatINR } from '../data/restaurantData';
+import { COMBOS, assetUrl, formatINR } from '../data/restaurantData';
 
 export default function KitchenSection({ onAddCombo }) {
   const canvasRef = useRef(null);
@@ -18,7 +18,7 @@ export default function KitchenSection({ onAddCombo }) {
       ([entry]) => {
         if (entry.isIntersecting) {
           if (!loaded) {
-            video.src = '/images/kitchen-fire.mp4';
+            video.src = assetUrl('images/kitchen-fire.mp4');
             loaded = true;
           }
           video.play().catch(() => {});
@@ -112,7 +112,7 @@ export default function KitchenSection({ onAddCombo }) {
         <video
           ref={videoRef}
           className="wm-kitchen-bg-img wm-kitchen-video"
-          poster="/images/kitchen-fire.jpg"
+          poster={assetUrl('images/kitchen-fire.jpg')}
           muted
           loop
           playsInline

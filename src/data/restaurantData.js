@@ -1,7 +1,11 @@
 // Single source of truth for WOK MAWA — edit prices, dishes, hours & events here.
 
+const BASE_URL = import.meta.env?.BASE_URL || './';
+
+export const assetUrl = (path) => `${BASE_URL}${String(path || '').replace(/^\/+/, '')}`;
+
 const encodePath = (folder, file) =>
-  `/food%20items%20separated/${encodeURIComponent(folder)}/${encodeURIComponent(file)}`;
+  assetUrl(`food%20items%20separated/${encodeURIComponent(folder)}/${encodeURIComponent(file)}`);
 
 const makeIngredients = (folder, list) =>
   list.map(([file, label]) => ({
@@ -791,7 +795,7 @@ export const CRAVINGS = [
     key: 'cocktails',
     label: 'Cocktails',
     sub: 'Spritz · bar pours',
-    image: '/images/cocktail-lychee.jpg',
+    image: assetUrl('images/cocktail-lychee.jpg'),
     isRoundPhoto: true,
     scrollTo: 'cocktails',
   },
@@ -810,7 +814,7 @@ export const COMBO_DRINKS = [
     id: 'mango-chilli-cooler',
     name: 'Mango Chilli Cooler',
     price: 249,
-    image: '/images/cocktail-chilli.jpg',
+    image: assetUrl('images/cocktail-chilli.jpg'),
     veg: true,
     isDrink: true,
   },
@@ -818,7 +822,7 @@ export const COMBO_DRINKS = [
     id: 'lychee-spritz',
     name: 'Lychee Spritz',
     price: 329,
-    image: '/images/cocktail-lychee.jpg',
+    image: assetUrl('images/cocktail-lychee.jpg'),
     veg: true,
     isDrink: true,
   },
@@ -920,7 +924,7 @@ export const DINING_STRIPS = [
     label: 'DUM BIRYANI',
     title: 'Dum Biryani',
     subtitle: 'WOK MAWA',
-    bgImage: '/images/station-steam.jpg',
+    bgImage: assetUrl('images/station-steam.jpg'),
     dishImage: encodePath('chicken dum', '00_chicken_dum_biryani.png'),
     note: 'Sealed clay handis resting on glowing charcoal embers.',
   },
@@ -929,7 +933,7 @@ export const DINING_STRIPS = [
     label: 'WOK STATION',
     title: 'Wok Station',
     subtitle: 'WOK MAWA',
-    bgImage: '/images/kitchen-fire.jpg',
+    bgImage: assetUrl('images/kitchen-fire.jpg'),
     dishImage: encodePath('dragon chicken', '00_dragon_chicken.png'),
     note: '400° flame tossing every plate to order for real wok hei.',
   },
@@ -938,7 +942,7 @@ export const DINING_STRIPS = [
     label: 'GONGURA SPICE',
     title: 'Gongura Spice',
     subtitle: 'WOK MAWA',
-    bgImage: '/images/venue-dining.jpg',
+    bgImage: assetUrl('images/venue-dining.jpg'),
     dishImage: encodePath('gongura biryani', '00_gongura_biryani.png'),
     note: 'Hand-ground Andhra sorrel paste bursting with tang and heat.',
   },
@@ -947,7 +951,7 @@ export const DINING_STRIPS = [
     label: 'SOUP BAR',
     title: 'Soup Bar',
     subtitle: 'WOK MAWA',
-    bgImage: '/images/station-steam.jpg',
+    bgImage: assetUrl('images/station-steam.jpg'),
     dishImage: encodePath('triple treasure non veg soup', '00_triple_treasure_non_veg_soup.png'),
     note: 'Rich aromatic broths crowned with fresh herbs and crunch.',
   },
@@ -956,7 +960,7 @@ export const DINING_STRIPS = [
     label: 'GARLIC LOLLIPOP',
     title: 'Garlic Lollipop',
     subtitle: 'WOK MAWA',
-    bgImage: '/images/kitchen-fire.jpg',
+    bgImage: assetUrl('images/kitchen-fire.jpg'),
     dishImage: encodePath('chicken fiery garlic lollipop', '00_chicken_fiery_garlic_lollipop.png'),
     note: 'Golden wings glazed thick in fiery burnt-garlic chilli reduction.',
   },
@@ -965,7 +969,7 @@ export const DINING_STRIPS = [
     label: 'THE BAR',
     title: 'The Bar',
     subtitle: 'WOK MAWA',
-    bgImage: '/images/venue-bar.jpg',
+    bgImage: assetUrl('images/venue-bar.jpg'),
     dishImage: null,
     note: 'House-infused spritzes, smoky negronis and citrus coolers.',
   },
@@ -974,7 +978,7 @@ export const DINING_STRIPS = [
     label: 'SUNSET DECK',
     title: 'Sunset Deck',
     subtitle: 'WOK MAWA',
-    bgImage: '/images/venue-terrace.jpg',
+    bgImage: assetUrl('images/venue-terrace.jpg'),
     dishImage: null,
     note: 'Breezy open-air tables under warm amber string lights.',
   },
@@ -983,7 +987,7 @@ export const DINING_STRIPS = [
     label: 'FRIED RICE',
     title: 'Fried Rice',
     subtitle: 'WOK MAWA',
-    bgImage: '/images/venue-dining.jpg',
+    bgImage: assetUrl('images/venue-dining.jpg'),
     dishImage: encodePath('veg chilli garlic fried rice', '00_veg_chilli_garlic_fried_rice.png'),
     note: 'High-heat garlic rice with crackling scallions and crisp veg.',
   },
@@ -992,19 +996,19 @@ export const DINING_STRIPS = [
     label: 'LONG TABLES',
     title: 'Long Tables',
     subtitle: 'WOK MAWA',
-    bgImage: '/images/venue-night.jpg',
+    bgImage: assetUrl('images/venue-night.jpg'),
     dishImage: null,
     note: 'Built for big birthday feasts, squad dinners and clinking glasses.',
   },
 ];
 
 export const COCKTAILS = [
-  { num: '01', name: 'LYCHEE SPRITZ', image: '/images/cocktail-lychee.jpg', desc: 'Ruby lychee, sparkling tonic & crushed mint.' },
-  { num: '02', name: 'YUZU SUNSET', image: '/images/cocktail-yuzu.jpg', desc: 'Bright yuzu, star anise syrup & golden fizz.' },
-  { num: '03', name: 'NEON SOUR', image: '/images/cocktail-neon-sour.jpg', desc: 'Hibiscus citrus sour shaken silky with aromatic foam.' },
-  { num: '04', name: 'OOLONG FASHIONED', image: '/images/cocktail-oolong.jpg', desc: 'Smoked oolong reduction with spiced citrus twist.' },
-  { num: '05', name: 'MANGO CHILLI', image: '/images/cocktail-mango-chilli.jpg', desc: 'Ripe Alphonso mango pulp with fiery tajin rim.' },
-  { num: '06', name: 'CHILLI RITA', image: '/images/cocktail-chilli.jpg', desc: 'Blood orange, bird-eye chilli salt rim & lime.' },
+  { num: '01', name: 'LYCHEE SPRITZ', image: assetUrl('images/cocktail-lychee.jpg'), desc: 'Ruby lychee, sparkling tonic & crushed mint.' },
+  { num: '02', name: 'YUZU SUNSET', image: assetUrl('images/cocktail-yuzu.jpg'), desc: 'Bright yuzu, star anise syrup & golden fizz.' },
+  { num: '03', name: 'NEON SOUR', image: assetUrl('images/cocktail-neon-sour.jpg'), desc: 'Hibiscus citrus sour shaken silky with aromatic foam.' },
+  { num: '04', name: 'OOLONG FASHIONED', image: assetUrl('images/cocktail-oolong.jpg'), desc: 'Smoked oolong reduction with spiced citrus twist.' },
+  { num: '05', name: 'MANGO CHILLI', image: assetUrl('images/cocktail-mango-chilli.jpg'), desc: 'Ripe Alphonso mango pulp with fiery tajin rim.' },
+  { num: '06', name: 'CHILLI RITA', image: assetUrl('images/cocktail-chilli.jpg'), desc: 'Blood orange, bird-eye chilli salt rim & lime.' },
 ];
 
 export const OFFERS = [
@@ -1097,7 +1101,7 @@ export const BAR_NIGHTS = [
     title: 'NEON FRIDAYS',
     when: 'Every Friday · 8 PM onwards',
     desc: 'High-energy DJ sets, crimson neon lighting & buy-one-get-one lychee spritz until 10 PM.',
-    image: '/images/venue-night.jpg',
+    image: assetUrl('images/venue-night.jpg'),
   },
   {
     id: 'night-2',
@@ -1105,7 +1109,7 @@ export const BAR_NIGHTS = [
     title: 'CHILLI RITA NIGHT',
     when: 'SIGNATURE POUR',
     desc: 'Blood orange, fiery chilli salt rim, smoked lime & a sprig of heat poured tableside.',
-    image: '/images/cocktail-chilli.jpg',
+    image: assetUrl('images/cocktail-chilli.jpg'),
   },
   {
     id: 'night-3',
@@ -1113,7 +1117,7 @@ export const BAR_NIGHTS = [
     title: 'RED ROOM',
     when: 'Every Saturday · 9 PM – Late',
     desc: 'Deep house grooves, candlelit cocktails and late-night dragon chicken plates.',
-    image: '/images/venue-bar.jpg',
+    image: assetUrl('images/venue-bar.jpg'),
   },
   {
     id: 'night-4',
@@ -1121,7 +1125,7 @@ export const BAR_NIGHTS = [
     title: 'SUNSET SESSIONS',
     when: 'Sat & Sun · 5:30 PM – 8 PM',
     desc: 'Golden hour acoustic sets on the terrace deck with yuzu coolers & crispy corn.',
-    image: '/images/venue-terrace.jpg',
+    image: assetUrl('images/venue-terrace.jpg'),
   },
   {
     id: 'night-5',
@@ -1129,7 +1133,7 @@ export const BAR_NIGHTS = [
     title: 'LADIES NIGHT',
     when: 'Every Wednesday · 7 PM – 11 PM',
     desc: 'Complimentary welcome spritzes, playful playlists and 20% off all starters.',
-    image: '/images/cocktail-lychee.jpg',
+    image: assetUrl('images/cocktail-lychee.jpg'),
   },
   {
     id: 'night-6',
@@ -1137,15 +1141,15 @@ export const BAR_NIGHTS = [
     title: 'JASMINE JAZZ',
     when: 'Every Thursday · 7:30 PM',
     desc: 'Smooth live saxophone paired with jasmine negronis and steaming dum handis.',
-    image: '/images/cocktail-negroni.jpg',
+    image: assetUrl('images/cocktail-negroni.jpg'),
   },
 ];
 
 export const SEAT_ZONES = [
-  { id: 'main', label: 'Main Dining', desc: 'Warm lantern room', image: '/images/venue-dining.jpg' },
-  { id: 'bar', label: 'Live Wok Bar', desc: 'Watch the flame', image: '/images/venue-bar.jpg' },
-  { id: 'terrace', label: 'Sunset Deck', desc: 'Open-air breeze', image: '/images/venue-terrace.jpg' },
-  { id: 'lounge', label: 'Party Lounge', desc: 'Group booths', image: '/images/venue-night.jpg' },
+  { id: 'main', label: 'Main Dining', desc: 'Warm lantern room', image: assetUrl('images/venue-dining.jpg') },
+  { id: 'bar', label: 'Live Wok Bar', desc: 'Watch the flame', image: assetUrl('images/venue-bar.jpg') },
+  { id: 'terrace', label: 'Sunset Deck', desc: 'Open-air breeze', image: assetUrl('images/venue-terrace.jpg') },
+  { id: 'lounge', label: 'Party Lounge', desc: 'Group booths', image: assetUrl('images/venue-night.jpg') },
 ];
 
 export const BOOKING_TIMES = [
@@ -1168,7 +1172,7 @@ export const MENU_CHAPTERS = [
     seal: '饭',
     tagline: 'Layered with saffron, ghee & sealed slow over embers',
     image: encodePath('chicken dum', '00_chicken_dum_biryani.png'),
-    bgImage: '/images/station-steam.jpg',
+    bgImage: assetUrl('images/station-steam.jpg'),
     dishIds: [
       'chicken-dum',
       'mutton-dum',
@@ -1187,7 +1191,7 @@ export const MENU_CHAPTERS = [
     seal: '辣',
     tagline: 'Tossed blazing hot at 400° for crisp smoky perfection',
     image: encodePath('dragon chicken', '00_dragon_chicken.png'),
-    bgImage: '/images/kitchen-fire.jpg',
+    bgImage: assetUrl('images/kitchen-fire.jpg'),
     dishIds: [
       'dragon-chicken',
       'chicken-fiery-garlic-lollipop',
@@ -1206,7 +1210,7 @@ export const MENU_CHAPTERS = [
     seal: '汤',
     tagline: 'Aromatic simmered broths built fresh every morning',
     image: encodePath('chicken hot and sour soup', '00_chicken_hot_and_sour_soup.png'),
-    bgImage: '/images/station-steam.jpg',
+    bgImage: assetUrl('images/station-steam.jpg'),
     dishIds: [
       'chicken-hot-sour-soup',
       'chicken-manchow-soup',
@@ -1223,7 +1227,7 @@ export const MENU_CHAPTERS = [
     seal: '炒',
     tagline: 'High-flame grain perfection kissed with garlic & dark soy',
     image: encodePath('chicken classic fried rice', '00_chicken_classic_fried_rice.png'),
-    bgImage: '/images/kitchen-fire.jpg',
+    bgImage: assetUrl('images/kitchen-fire.jpg'),
     dishIds: [
       'chicken-classic-fried-rice',
       'egg-classic-fried-rice',
@@ -1238,7 +1242,7 @@ export const MENU_CHAPTERS = [
     seal: '酒',
     tagline: 'Bright citrus spritzes, smoky infusions & house teas',
     image: null,
-    bgImage: '/images/cocktail-lychee.jpg',
+    bgImage: assetUrl('images/cocktail-lychee.jpg'),
     customItems: [
       { name: 'Lychee Spritz', desc: 'Ruby lychee, sparkling tonic & crushed mint', price: 329, veg: true },
       { name: 'Chilli Rita', desc: 'Blood orange, fiery chilli-salt rim & smoked lime', price: 389, veg: true },

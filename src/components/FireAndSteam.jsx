@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { assetUrl } from '../data/restaurantData';
 
 export default function FireAndSteam() {
   const [split, setSplit] = useState(50);
@@ -16,7 +17,7 @@ export default function FireAndSteam() {
       ([entry]) => {
         if (entry.isIntersecting) {
           if (!loaded) {
-            video.src = '/images/kitchen-fire.mp4';
+            video.src = assetUrl('images/kitchen-fire.mp4');
             loaded = true;
           }
           video.play().catch(() => {});
@@ -59,7 +60,7 @@ export default function FireAndSteam() {
       <div className="wm-fs-frame" ref={frameRef}>
         {/* Right / Base Layer: STEAM */}
         <div className="wm-fs-layer steam">
-          <img src="/images/station-steam.jpg" alt="Dum steam station" loading="lazy" />
+          <img src={assetUrl('images/station-steam.jpg')} alt="Dum steam station" loading="lazy" />
           <div className="wm-fs-shade" />
           <div className="wm-steam-puff p1" aria-hidden="true" />
           <div className="wm-steam-puff p2" aria-hidden="true" />
@@ -77,7 +78,7 @@ export default function FireAndSteam() {
         >
           <video
             ref={fireVideoRef}
-            poster="/images/kitchen-fire.jpg"
+            poster={assetUrl('images/kitchen-fire.jpg')}
             muted
             loop
             playsInline
